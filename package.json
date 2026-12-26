@@ -1,0 +1,29 @@
+{
+  "name": "intent-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Intent Design - the Prototype Studio (visual editor) for Intent, split out of intent communication",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "intent-design": "bin/intent-design.mjs"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "design:studio": "node bin/intent-design.mjs studio",
+    "design:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@intent/cli": "link:../intent communication/packages/cli",
+    "@intent/core": "link:../intent communication/packages/core",
+    "@intent/engine": "link:../intent communication/packages/engine",
+    "@intent/schema": "link:../intent communication/packages/schema",
+    "@intent/server": "workspace:*",
+    "@intent/studio": "workspace:*",
+    "@playwright/test": "^1.65.0",
+    "typescript": "^5.5.4"
+  }
+}
