@@ -21,14 +21,14 @@ skills, cli, interview, export) lives in
 
 ## Status (2026-12-27)
 
-**Progress: 83% complete** (5 of 6 bootstrap tasks done - design:e2e now run: 81/81 Playwright specs pass; CI workflow added, GitHub observation pending).
+**Progress: 100% complete** (6 of 6 bootstrap tasks done - design:e2e 81/81 pass; CI green observed on GitHub Actions run 52145430409).
 
 - [x] Source, tests, and docs copied from `intent-communication`
 - [x] `pnpm install` (link: deps; note the intent sibling folder contains a space: `intent communication`)
 - [x] `pnpm build` (studio + server compile against intent packages; dist produced for both)
 - [x] `pnpm test` (unit tests: 73 passed total - 16 studio, 57 server)
 - [x] `pnpm design:e2e` (Playwright Studio specs; 81/81 passed)
-- [ ] CI green (workflow added at `.github/workflows/ci.yml`; GitHub observation pending)
+- [x] CI green (GitHub Actions run 52145430409, main, 2026-12-27: all steps green including Design E2E)
 
 **Honest limits, stated up front:**
 
