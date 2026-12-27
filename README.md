@@ -30,6 +30,12 @@ skills, cli, interview, export) lives in
 - [x] `pnpm design:e2e` (Playwright Studio specs; 81/81 passed)
 - [x] CI green (GitHub Actions run 52145430409, main, 2026-12-27: all steps green including Design E2E)
 
+Follow-up fix (2026-12-27): `pnpm lint` failed locally under pnpm 12.16.1 —
+`@eslint/js` is imported by both packages' `eslint.config.mjs` but was never
+declared, so it resolved only via pnpm 9's default public-hoist (what CI uses).
+`@eslint/js@^9.39.5` is now declared in `packages/studio` and `packages/server`
+devDependencies; local `pnpm lint` exits 0 after the fix.
+
 **Honest limits, stated up front:**
 
 - Not human-tested. Any GUI evidence from the original repo was agent-driven
