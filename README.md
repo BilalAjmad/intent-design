@@ -21,8 +21,9 @@ skills, cli, interview, export) lives in
 
 ## Status (2026-12-27)
 
-**Progress: partial - install, build and unit tests verified; design:e2e and
-CI not run yet (Playwright browser download blocked ENOSPC on this machine).**
+**Progress: 67% complete** (4 of 6 bootstrap tasks done - install, build,
+unit tests and source copy verified; design:e2e and CI not run).
+Playwright browser download is blocked by ENOSPC on this machine.
 
 - [x] Source, tests, and docs copied from `intent-communication`
 - [x] `pnpm install` (link: deps; note the intent sibling folder contains a space: `intent communication`)
