@@ -29,8 +29,8 @@ jobs:
             repo/pnpm-lock.yaml
             "intent communication/pnpm-lock.yaml"
       - name: Build intent side
-        working-directory: "intent communication"
         run: |
+          cd "intent communication"
           pnpm install --frozen-lockfile
           pnpm build
       - name: Install design side
