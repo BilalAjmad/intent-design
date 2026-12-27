@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  design:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - uses: actions/checkout@v4
+        with:
+          repository: BilalAjmad/intent-communication
+          path: "intent communication"
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: pnpm
+          cache-dependency-path: |
+            repo/pnpm-lock.yaml
+            "intent communication/pnpm-lock.yaml"
+      - name: Build intent side
+        working-directory: "intent communication"
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Install design side
+        working-directory: repo
+        run: pnpm install --frozen-lockfile
+      - name: Build, typecheck, lint and unit tests
+        working-directory: repo
+        run: |
+          pnpm build
+          pnpm typecheck
+          pnpm lint
+          pnpm test
+      - name: Install Playwright Chromium
+        working-directory: repo
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Design E2E
+        working-directory: repo
+        run: pnpm design:e2e --reporter=line

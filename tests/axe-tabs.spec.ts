@@ -1,4 +1,4 @@
-import { test, expect, beforeEach, afterEach } from "@playwright/test";
+import { test, expect } from "@playwright/test";
 import { promises as fs } from "node:fs";
 import os from "node:os";
 import { resolve } from "node:path";
@@ -51,7 +51,7 @@ const tabs = [
 // enforcement itself is covered elsewhere).
 test.use({ bypassCSP: true });
 
-beforeEach(async () => {
+test.beforeEach(async () => {
   tmpDir = resolve(os.tmpdir(), `.test-axe-tabs-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
   await fs.mkdir(resolve(tmpDir, ".intent", "scenes"), { recursive: true });
@@ -60,7 +60,7 @@ beforeEach(async () => {
   port = await server.start();
 });
 
-afterEach(async () => {
+test.afterEach(async () => {
   if (server) await server.stop();
   await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
 });
