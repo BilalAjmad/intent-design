@@ -21,16 +21,14 @@ skills, cli, interview, export) lives in
 
 ## Status (2026-12-27)
 
-**Progress: 67% complete** (4 of 6 bootstrap tasks done - install, build,
-unit tests and source copy verified; design:e2e and CI not run).
-Playwright browser download is blocked by ENOSPC on this machine.
+**Progress: 83% complete** (5 of 6 bootstrap tasks done - design:e2e now run: 81/81 Playwright specs pass; CI workflow added, GitHub observation pending).
 
 - [x] Source, tests, and docs copied from `intent-communication`
 - [x] `pnpm install` (link: deps; note the intent sibling folder contains a space: `intent communication`)
 - [x] `pnpm build` (studio + server compile against intent packages; dist produced for both)
 - [x] `pnpm test` (unit tests: 73 passed total - 16 studio, 57 server)
-- [ ] `pnpm design:e2e` (Playwright Studio specs; not run - browser download blocked)
-- [ ] CI green (no CI configured for this repo yet)
+- [x] `pnpm design:e2e` (Playwright Studio specs; 81/81 passed)
+- [ ] CI green (workflow added at `.github/workflows/ci.yml`; GitHub observation pending)
 
 **Honest limits, stated up front:**
 
@@ -38,9 +36,8 @@ Playwright browser download is blocked by ENOSPC on this machine.
   or scripted, never a human session.
 - Intent match rate (the 97–99% target) is unmeasured; do not read any number
   here as a result.
-- The intent side's `open_studio` real-Server E2E moved here; until the e2e
-  step below runs, the live seam (intent MCP → this server → HTTP 200) is
-  **unverified** post-split.
+- The intent side's `open_studio` real-Server E2E moved here; the live seam
+  (intent MCP → this server → HTTP 200) was verified 2026-12-27 (HTTP 200).
 
 ## Bootstrap (sibling-clone layout)
 

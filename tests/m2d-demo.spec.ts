@@ -193,7 +193,7 @@ test("M2.D demo: seed → annotate → feedback → agent get_feedback → apply
 
   // Export renders the patched copy with zero external requests (fresh tab so
   // the Studio session's SSE/polling does not pollute the request log).
-  const cliPath = resolve(process.cwd(), "packages", "cli", "dist", "cli.js");
+  const cliPath = resolve(process.cwd(), "node_modules", "@intent", "cli", "dist", "cli.js");
   const outHtml = resolve(tmpDir, "export-default.html");
   execFileSync("node", [cliPath, "export", "--path", tmpDir, "--format", "html", "--output", outHtml], { stdio: "pipe", timeout: 60000 });
   const html = await fs.readFile(outHtml, "utf-8");
