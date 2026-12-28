@@ -19,9 +19,11 @@ The **Intent side** (schema, core, linter, adapters-node, engine, mcp-server,
 skills, cli, interview, export) lives in
 [`intent-communication`](https://github.com/BilalAjmad/intent-communication).
 
-## Status (2026-12-27)
+## Status (2026-12-28)
 
-**Progress: 100% complete** (6 of 6 bootstrap tasks done - design:e2e 81/81 pass; CI green observed on GitHub Actions run 52145430409).
+**Progress: 100% complete** (6 of 6 bootstrap tasks done - design:e2e 81/81 pass; CI green observed on GitHub Actions run 52145430409 for the 2026-12-27 bootstrap; this counts only the six bootstrap tasks, not production readiness or human testing).
+
+Re-verified 2026-12-28 against the intent audit-remediated packages/lockfile: `pnpm build` exit 0, `pnpm lint` exit 0, `pnpm test` **73/73** (16 studio + 57 server), `pnpm exec playwright test --reporter=line` **81 passed** (54.7s).
 
 - [x] Source, tests, and docs copied from `intent-communication`
 - [x] `pnpm install` (link: deps; note the intent sibling folder contains a space: `intent communication`)
